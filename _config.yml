@@ -1,0 +1,33 @@
+title: Virzex
+description: Muaaz Ahmed's red teaming and malware development blog.
+url: "https://virzex.github.io"
+baseurl: ""
+author:
+  name: Muaaz Ahmed
+  alias: Virzex
+  role: Offensive security engineer working in red teaming and malware development
+social:
+  github: "https://github.com/virzex"
+  linkedin: "#"
+permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  syntax_highlighter: rouge
+exclude:
+  - README.md
+  - package.json
+  - package-lock.json
+  - node_modules
+  - build
+  - db
+  - drizzle
+  - examples
+  - tests
+  - worker
+  - next.config.ts
+  - tsconfig.json
+  - vite.config.ts
+  - postcss.config.mjs
+  - eslint.config.mjs
+  - drizzle.config.ts
+  - next-env.d.ts
