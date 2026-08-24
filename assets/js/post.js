@@ -8,9 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (icon) icon.textContent = collapsed ? '»' : '«';
     try { localStorage.setItem('virzex-toc-collapsed', String(collapsed)); } catch (_) {}
   };
-  let saved = false;
-  try { saved = localStorage.getItem('virzex-toc-collapsed') === 'true'; } catch (_) {}
-  setCollapsed(saved);
+  setCollapsed(true);
   toggles.forEach((toggle) => toggle.addEventListener('click', () => setCollapsed(!document.body.classList.contains('toc-collapsed'))));
   const headings = [...document.querySelectorAll('#article-body h2, #article-body h3')];
   headings.forEach((heading, index) => {

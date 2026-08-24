@@ -63,7 +63,7 @@
   gap: 10px;
   width: 100%;
   margin: -18px 0 30px;
-  padding: 9px 0;
+  padding: 12px 0;
   border: 0;
   border-bottom: 1px dashed #2d3933;
   background: transparent;
@@ -74,6 +74,12 @@
 }
 
 .toc-toggle:hover { color: #67ed9f; }
+.toc-toggle::after {
+  content: "click to hide";
+  margin-left: auto;
+  color: #526159;
+  font-size: 8px;
+}
 .toc-toggle-icon { color: #ec6d73; font-size: 14px; }
 
 .toc-edge-toggle {

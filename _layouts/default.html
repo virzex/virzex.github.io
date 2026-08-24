@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="{{ '/terminal-motion.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/unix-refine.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/title-sizing.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/site-polish.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/title-sizing.css' | relative_url }}?v=3">
+    <link rel="stylesheet" href="{{ '/assets/css/site-polish.css' | relative_url }}?v=3">
 </head>
-<body>{{ content }}</body>
+<body{% if page.layout == 'post' %} class="toc-collapsed"{% endif %}>{{ content }}</body>
 </html>
