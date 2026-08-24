@@ -3,29 +3,15 @@ layout: home
 title: Home
 ---
 <section class="home linux-home" id="home">
-  <div class="home-grid">
-  <div class="home-intro">
-  <pre class="red-banner">Linux localhost 6.8.0-virzex x86_64
-
- * shell   /bin/zsh
- * user    virzex
- * groups  redteam malware
- * motto   break :: understand :: document
-
-Last login: today from curiosity</pre>
-  <div class="linux-session"><div class="session-line"><span class="kali-red">┌──(virzex@localhost)-[~]</span><br><span class="kali-red">└─$</span> <span id="who-command"></span><i id="cursor-one" class="block-cursor"></i></div><div class="who-output" id="who-output"></div><div class="motto-output" id="motto-output"></div></div>
-  </div>
-  {% assign featured_post = site.posts | where: "featured", true | first | default: site.posts.first %}
-  {% if featured_post %}
-  <a class="featured-terminal" href="{{ featured_post.url | relative_url }}">
-    <div class="featured-command"><span>virzex@localhost</span>:~/posts$ cat latest.meta</div>
-    <div class="featured-label">FEATURED PROCESS // PID {{ featured_post.date | date: "%m%d" }}</div>
-    <h1>{{ featured_post.title }}</h1>
-    <p>{{ featured_post.description }}</p>
-    <div class="featured-meta"><span>{{ featured_post.category }}</span><span>{{ featured_post.read_time }} min read</span><span>{{ featured_post.date | date: "%Y-%m-%d" }}</span></div>
-    <div class="featured-open">[ press enter to read ] <i>↵</i></div>
-  </a>
-  {% endif %}
+  <div class="home-console">
+    <div class="home-console-path">/home/virzex <span>— zsh</span></div>
+    <div class="linux-session"><div class="session-line"><span class="kali-red">┌──(virzex@localhost)-[~]</span><br><span class="kali-red">└─$</span> <span id="who-command"></span><i id="cursor-one" class="block-cursor"></i></div><div class="who-output" id="who-output"></div><div class="motto-output" id="motto-output"></div></div>
+    <div class="home-tree" aria-label="Blog directories">
+      <span>.</span>
+      <a href="#categories">├── categories/</a>
+      <a href="#archive">├── posts/</a>
+      <a href="#projects">└── projects/</a>
+    </div>
   </div>
   <div class="linux-status"><span>directories: <b>2</b></span><span>posts: <b>{{ site.posts | size }}</b></span><span>learning: <b>∞</b></span></div>
 </section>

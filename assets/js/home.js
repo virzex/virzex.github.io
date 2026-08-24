@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function tick(){ out.textContent=text.slice(0,++n); if(n<text.length) return setTimeout(tick,55); setTimeout(()=>{result.classList.add('shown');sectionCursor.classList.add('done')},2000); }
     tick();
   }
-  document.querySelectorAll('.sidebar nav a').forEach(link=>link.addEventListener('click',()=>setTimeout(()=>runSection(new URL(link.href).hash),350)));
+  document.querySelectorAll('.sidebar nav a, .home-tree a').forEach(link=>link.addEventListener('click',()=>setTimeout(()=>runSection(new URL(link.href).hash),350)));
   if(location.hash) runSection(location.hash);
 });
-
