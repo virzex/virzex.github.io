@@ -48,67 +48,22 @@
 .home-tree a:hover { color: #67ed9f; }
 .linux-home .linux-status { left: clamp(40px, 7vw, 105px); right: clamp(40px, 7vw, 105px); }
 
-/* Article contents drawer. */
-.toc-sidebar,
-.article-shell,
-.toc-edge-toggle {
-  transition: width .22s ease, margin-left .22s ease, transform .22s ease, opacity .16s ease;
-}
-
-.toc-sidebar { overflow: hidden; }
-
-.toc-toggle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  margin: -18px 0 30px;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px dashed #2d3933;
-  background: transparent;
-  color: #7f8c85;
-  cursor: pointer;
-  font: 10px IBM Plex Mono, monospace;
-  text-align: left;
-}
-
-.toc-toggle:hover { color: #67ed9f; }
-.toc-toggle::after {
-  content: "click to hide";
-  margin-left: auto;
-  color: #526159;
-  font-size: 8px;
-}
-.toc-toggle-icon { color: #ec6d73; font-size: 14px; }
-
-.toc-edge-toggle {
-  position: fixed;
-  z-index: 7;
-  top: 50%;
-  left: 0;
-  width: 30px;
-  height: 58px;
-  border: 1px solid #344139;
-  border-left: 0;
-  background: #111614;
-  color: #67ed9f;
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  font: 15px IBM Plex Mono, monospace;
-}
-
-body.toc-collapsed .toc-sidebar { transform: translateX(-100%); }
-body.toc-collapsed .article-shell { margin-left: 0; }
-body.toc-collapsed .toc-edge-toggle { opacity: 1; pointer-events: auto; }
+/* Article contents: main sections stay visible; nested sections expand in place. */
+.toc-sidebar { overflow-y: auto; }
+.toc-sidebar nav { gap: 1px; }
+.toc-group { border-left: 1px solid transparent; }
+.toc-group.open { border-left-color: #34443b; }
+.toc-sidebar nav .toc-main { display:grid;grid-template-columns:28px minmax(0,1fr) 10px;gap:9px;align-items:start;padding:9px 7px 9px 10px;line-height:1.35; }
+.toc-main b,.toc-subitem b { color:#67ed9f;font-size:9px; }
+.toc-main i::before { content:"+";color:#64736b;font-style:normal; }
+.toc-group.open .toc-main i::before { content:"−";color:#ec6d73; }
+.toc-group:not(.has-children) .toc-main i { display:none; }
+.toc-children { max-height:0;opacity:0;transition:max-height .22s ease,opacity .18s ease;overflow:hidden; }
+.toc-group.open .toc-children { max-height:360px;opacity:1; }
+.toc-sidebar nav .toc-subitem { display:grid;grid-template-columns:28px minmax(0,1fr);gap:9px;min-height:0;padding:8px 7px 8px 17px!important;color:#87948d!important;font-size:10px;line-height:1.35; }
+.toc-subitem:hover span { color:#dce5e0; }
 
 @media (max-width: 850px) {
   .home-console { padding-left: 22px; padding-right: 8px; }
   .linux-home .linux-status { position: static; width: 100%; }
-  .toc-sidebar { position: fixed; width: min(82vw, 280px); height: 100vh; }
-  .article-shell { margin-left: 0; }
-  body.toc-collapsed .toc-sidebar { transform: translateX(-100%); }
-  .toc-edge-toggle { opacity: 1; pointer-events: auto; }
-  body:not(.toc-collapsed) .toc-edge-toggle { opacity: 0; pointer-events: none; }
 }

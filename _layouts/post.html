@@ -2,14 +2,12 @@
 layout: default
 ---
 <aside class="sidebar toc-sidebar">
-  <button class="toc-toggle" type="button" aria-expanded="true" aria-label="Toggle article contents"><span class="toc-toggle-icon">«</span><span class="toc-toggle-label">contents</span></button>
   <a class="wordmark" href="{{ '/' | relative_url }}"><span>┌──(</span>virzex<span>@localhost)</span></a>
   <a class="back-home" href="{{ '/' | relative_url }}">← BACK TO BLOG</a>
   <p class="toc-heading">ON THIS PAGE</p>
   <nav id="post-toc"></nav>
   <div class="side-footer"><span>{{ page.read_time | default: '5' }} MIN READ</span></div>
 </aside>
-<button class="toc-edge-toggle" type="button" aria-expanded="true" aria-label="Toggle article contents">»</button>
 <main class="article-shell">
   <article class="article">
     <div class="breadcrumbs">HOME / {{ page.category | default: 'POST' | upcase }} / {{ page.title | upcase }}</div>
@@ -19,4 +17,4 @@ layout: default
     <a class="back-home" href="{{ '/' | relative_url }}">← RETURN TO HOME</a>
   </article>
 </main>
-<script src="{{ '/assets/js/post.js' | relative_url }}?v=3"></script>
+<script src="{{ '/assets/js/post.js' | relative_url }}?v=4"></script>
