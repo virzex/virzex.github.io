@@ -2,42 +2,8 @@
 layout: home
 title: Home
 ---
-<section class="home linux-home" id="home">
-  <div class="home-console">
-    <div class="home-console-path">/home/virzex <span>— zsh</span></div>
-    <div class="linux-session"><div class="session-line"><span class="kali-red">┌──(virzex@localhost)-[~]</span><br><span class="kali-red">└─$</span> <span id="who-command"></span><i id="cursor-one" class="block-cursor"></i></div><div class="who-output" id="who-output"></div><div class="motto-output" id="motto-output"></div></div>
-    <div class="home-tree" aria-label="Blog directories">
-      <span>.</span>
-      <a href="#categories">├── categories/</a>
-      <a href="#archive">├── posts/</a>
-      <a href="#projects">└── projects/</a>
-    </div>
-  </div>
-  <div class="linux-status"><span>directories: <b>2</b></span><span>posts: <b>{{ site.posts | size }}</b></span><span>learning: <b>∞</b></span></div>
-</section>
-
-<section class="page-section terminal-section" id="categories" data-command="ls ./categories">
-  <header class="section-title"><div class="path-line">┌──(virzex@localhost)-[~/categories]</div><div><span><i>virzex@localhost:~$</i> <b class="typed-command"></b><i class="section-cursor"></i></span><h2>Browse by directory</h2></div><p>Choose a directory to see its published posts.</p></header>
-  <div class="command-result category-tree">
-    {% assign allowed_categories = "Evasion,Red Teaming" | split: "," %}
-    {% for category_name in allowed_categories %}
-      {% assign category_posts = site.posts | where: "category", category_name %}
-      <details {% if forloop.first %}open{% endif %}><summary><span class="cat-icon">{{ category_name | slice: 0 }}</span><div><h3>{{ category_name }}</h3><p>{% if category_name == 'Evasion' %}Bypasses, obfuscation, and defensive boundaries.{% else %}Tradecraft, operations, and lessons worth documenting.{% endif %}</p></div><b>{{ category_posts | size | prepend: '0' | slice: -2, 2 }}</b></summary><div class="subcats">
-        {% if category_posts.size > 0 %}{% for post in category_posts %}<a href="{{ post.url | relative_url }}"><span>{{ post.title }}</span><small>{{ post.date | date: "%Y-%m-%d" }}</small></a>{% endfor %}{% else %}<a><span>directory empty</span><small>0 posts</small></a>{% endif %}
-      </div></details>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="page-section terminal-section" id="archive" data-command="find ./posts -type f">
-  <header class="section-title"><div class="path-line">┌──(virzex@localhost)-[~/posts]</div><div><span><i>virzex@localhost:~$</i> <b class="typed-command"></b><i class="section-cursor"></i></span><h2>Latest posts</h2></div><p>Everything published, newest first.</p></header>
-  <div class="command-result posts">{% for post in site.posts %}<article><time>{{ post.date | date: "%d %b %Y" | upcase }}</time><div><span>./{{ post.category | default: 'POST' | upcase }}/</span><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div><a href="{{ post.url | relative_url }}">OPEN ↗</a></article>{% endfor %}</div>
-</section>
-
-<section class="page-section terminal-section" id="projects" data-command="ls -la ./projects">
-  <header class="section-title"><div class="path-line">┌──(virzex@localhost)-[~/projects]</div><div><span><i>virzex@localhost:~$</i> <b class="typed-command"></b><i class="section-cursor"></i></span><h2>Build directory</h2></div><p>Tools and experiments will appear here when ready to share.</p></header>
-  <div class="command-result empty-state"><span>drwxr-xr-x</span><div><h3>Directory currently empty.</h3><p>No filler projects. This space will update when something useful is ready.</p></div><a href="{{ site.social.github }}">GITHUB ↗</a></div>
-</section>
-
+<section class="home" id="home"><div class="home-intro"><span>POST</span><h1>I am Muaaz Ahmed, an offensive security engineer working in red teaming and malware development.</h1><p>Whatever I learn while taking systems apart...</p></div></section>
+<section class="page-section" id="archive"><header class="section-title"><div><span>POSTS</span><h2>Latest posts</h2></div><p>Everything published, newest first.</p></header><div class="posts">{% for post in site.posts %}<article><time>{{ post.date | date: "%d %b %Y" }}</time><div><span>{{ post.category | default: 'POST' }}</span><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></div><a href="{{ post.url | relative_url }}">OPEN ↗</a></article>{% endfor %}</div></section>
+<section class="page-section" id="categories"><header class="section-title"><div><span>CATEGORIES</span><h2>Browse by directory</h2></div><p>Choose a directory to see its published posts.</p></header><div class="category-tree">{% assign allowed_categories = "Evasion,Red Teaming" | split: "," %}{% for category_name in allowed_categories %}{% assign category_posts = site.posts | where: "category", category_name %}<details {% if forloop.first %}open{% endif %}><summary><div><h3>{{ category_name }}</h3><p>{% if category_name == 'Evasion' %}Bypasses, obfuscation, and defensive boundaries.{% else %}Tradecraft, operations, and lessons worth documenting.{% endif %}</p></div><b>{{ category_posts | size }}</b></summary><div class="subcats">{% for post in category_posts %}<a href="{{ post.url | relative_url }}"><span>{{ post.title }}</span><small>{{ post.date | date: "%Y-%m-%d" }}</small></a>{% endfor %}</div></details>{% endfor %}</div></section>
+<section class="page-section" id="projects"><header class="section-title"><div><span>PROJECTS</span><h2>Build directory</h2></div><p>Tools and experiments will appear here when ready to share.</p></header><div class="empty-state"><div><h3>Directory currently empty.</h3><p>No filler projects. This space will update when something useful is ready.</p></div><a href="{{ site.social.github }}">GITHUB ↗</a></div></section>
 <footer><span>VIRZEX / 2026</span><p>Built for writing, learning, and sharing.</p><a href="#home">BACK TO TOP ↑</a></footer>
-<script src="{{ '/assets/js/home.js' | relative_url }}"></script>
