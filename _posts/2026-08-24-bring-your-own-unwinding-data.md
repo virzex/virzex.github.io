@@ -25,7 +25,7 @@ Traditional spoofing methods commonly rewrote return addresses or built artifici
 
 The word *stack* hides three related but distinct things.
 
-![Normal stack and CET shadow stack]({{ '/assets/images/byoud/01-normal-vs-cet-shadow-stack.png' | relative_url }})
+![Normal stack and CET shadow stack]({{ '/assets/images/byoud/01-normal-vs-cet-shadow-stack.svg' | relative_url }})
 
 The **normal stack** is writable process memory. It contains return addresses, saved registers, local variables, spill slots, alignment, and call-related data. Ordinary instructions adjust `RSP` and read or write this memory.
 
@@ -33,7 +33,7 @@ The **CET shadow stack** is a protected return-address record maintained with ha
 
 The **unwinder-reconstructed stack** is an interpretation produced by software. It combines a register context, stack memory, instruction addresses, and unwind records to infer prior frames. It is the view typically consumed by debuggers and many telemetry systems.
 
-![Three stack views]({{ '/assets/images/byoud/02-three-stack-views.png' | relative_url }})
+![Three stack views]({{ '/assets/images/byoud/02-three-stack-views.svg' | relative_url }})
 
 These views overlap, but they make different promises. CET answers, “Is the program returning to the address recorded by protected control flow?” The unwinder answers, “Given this metadata, what was the caller context?” A correct CET shadow stack does not prove that unwind metadata is honest. Conversely, a malformed stack trace does not necessarily mean the return path has been corrupted.
 
@@ -48,7 +48,7 @@ Windows x64 generally avoids relying on a permanently chained frame pointer. Ins
 - `UNWIND_INFO`, commonly held in `.xdata` or read-only data, records the prologue size, flags, unwind-code count, optional frame-register information, and sometimes chained data or a language-specific handler.
 - Each `UNWIND_CODE` describes a prologue action that must be reversed: stack allocation, a nonvolatile-register save, establishment of a frame pointer, and related operations.
 
-![PE code and unwind metadata relationship]({{ '/assets/images/byoud/03-pe-metadata-relationship.png' | relative_url }})
+![PE code and unwind metadata relationship]({{ '/assets/images/byoud/03-pe-metadata-relationship.svg' | relative_url }})
 
 The section names are conventions; the relationships matter more. A control PC lands in a function’s code range. Its `RUNTIME_FUNCTION` entry supplies a relative reference to `UNWIND_INFO`. The unwind-code array then tells the operating system how to restore the caller’s state.
 
@@ -60,7 +60,7 @@ The format has important constraints. Function-table entries use image-relative 
 
 Two Windows routines make the high-level flow easy to understand. `RtlLookupFunctionEntry` searches for the function-table entry covering a supplied program counter and reports the corresponding image base. `RtlVirtualUnwind` then uses that entry and a context record to compute the caller context. It does not resume execution or perform a real return; it virtually reverses the function’s prologue.
 
-![Virtual-unwind flow]({{ '/assets/images/byoud/04-virtual-unwind-flow.png' | relative_url }})
+![Virtual-unwind flow]({{ '/assets/images/byoud/04-virtual-unwind-flow.svg' | relative_url }})
 
 A stack walker repeats roughly this cycle:
 
@@ -76,7 +76,7 @@ The exact behavior accounts for whether execution is inside a prologue or epilog
 
 BYOUD leaves the genuine call and return sequence intact. Instead, it changes—or supplies—a recipe that causes the unwinder to take a different-sized step while reconstructing a selected frame. Frames occupying the skipped interval remain present in memory, and their returns remain represented on the CET shadow stack. They simply disappear from the software-generated narrative.
 
-![Conceptual effect of altered unwind metadata]({{ '/assets/images/byoud/05-conceptual-byoud-effect.png' | relative_url }})
+![Conceptual effect of altered unwind metadata]({{ '/assets/images/byoud/05-conceptual-byoud-effect.svg' | relative_url }})
 
 This is why the technique is conceptually different from classic return-address spoofing. It is not asking CET to accept a forged return. It is asking a stack consumer to accept a misleading description of how much stack a function used. When ordinary execution returns, the real stack and shadow stack can still match.
 
@@ -104,7 +104,7 @@ This matters beyond evasion research. Legitimate compilers, loaders, language ru
 
 JIT-generated code cannot rely on a PE file’s static exception directory because the code did not exist when the image was linked. Windows consequently provides dynamic function-table APIs. `RtlAddFunctionTable` registers an array of `RUNTIME_FUNCTION` entries for a base address; `RtlDeleteFunctionTable` removes a previously registered table when its code is retired.
 
-![Static and dynamic function tables]({{ '/assets/images/byoud/06-static-vs-dynamic-function-tables.png' | relative_url }})
+![Static and dynamic function tables]({{ '/assets/images/byoud/06-static-vs-dynamic-function-tables.svg' | relative_url }})
 
 BYOUD’s JIT edition applies the same interpretive idea to dynamically allocated metadata: construct or reuse unwind information for generated code, register the table, and let the normal unwinder discover it. This avoids directly editing a PE exception directory, but it does not make the result indistinguishable from ordinary compiled code.
 
